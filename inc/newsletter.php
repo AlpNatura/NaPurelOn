@@ -472,13 +472,29 @@ function napurelon_newsletter_meldungen() {
 }
 
 /**
- * Shortcode [napurelon_newsletter].
+ * Shortcode [napurelon_newsletter] (optional: titel="Newsletter", tag="h2").
  *
+ * @param array $atts Shortcode-Attribute.
  * @return string
  */
-function napurelon_newsletter_shortcode() {
+function napurelon_newsletter_shortcode( $atts = array() ) {
 	static $instanz = 0;
 	++$instanz;
+
+	$atts = shortcode_atts(
+		array(
+			'titel' => '',
+			'tag'   => 'h2',
+		),
+		$atts,
+		'napurelon_newsletter'
+	);
+
+	$titel      = trim( (string) $atts['titel'] );
+	$tag        = in_array( $atts['tag'], array( 'h2', 'h3', 'h4', 'p' ), true ) ? $atts['tag'] : 'h2';
+	$titel_html = '' !== $titel
+		? sprintf( '<%1$s class="widget-title npo-newsletter__titel">%2$s</%1$s>', $tag, esc_html( napurelon_text( $titel ) ) )
+		: '';
 
 	$anker     = 1 === $instanz ? ' id="npo-newsletter"' : '';
 	$id        = 'npo-newsletter-' . $instanz;
@@ -488,7 +504,7 @@ function napurelon_newsletter_shortcode() {
 	if ( isset( $meldungen[ $status ] ) ) {
 		$klasse = 'ungueltig' === $status ? 'npo-newsletter__fehler' : 'npo-newsletter__danke';
 
-		return '<div class="npo-newsletter"' . $anker . '><div class="' . esc_attr( $klasse ) . '" role="status"><p>'
+		return '<div class="npo-newsletter"' . $anker . '>' . $titel_html . '<div class="' . esc_attr( $klasse ) . '" role="status"><p>'
 			. esc_html( napurelon_text( $meldungen[ $status ] ) ) . '</p></div></div>';
 	}
 
@@ -508,6 +524,7 @@ function napurelon_newsletter_shortcode() {
 	ob_start();
 	?>
 	<div class="npo-newsletter"<?php echo $anker; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+		<?php echo $titel_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Oben mit esc_html() gebaut. ?>
 		<?php if ( isset( $fehler['_formular'] ) ) : ?>
 			<div class="npo-newsletter__fehler" role="alert"><p><?php echo esc_html( napurelon_text( $fehler['_formular'] ) ); ?></p></div>
 		<?php endif; ?>
