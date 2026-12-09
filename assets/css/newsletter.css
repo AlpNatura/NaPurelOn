@@ -157,10 +157,20 @@ footer .npo-newsletter__feldfehler,
 }
 
 /* Footer-Spalte oben bündig ausrichten und leeren Platzhalter-Block ausblenden. */
+.site-footer .site-footer-section:has(.npo-newsletter),
 .site-footer .footer-widget-area:has(.npo-newsletter),
 .site-footer .ast-builder-layout-element:has(.npo-newsletter) {
 	align-self: start;
+	justify-content: flex-start;
 	text-align: left;
+}
+
+.site-footer .site-footer-section:has(.npo-newsletter),
+.site-footer .footer-widget-area:has(.npo-newsletter),
+.site-footer .footer-widget-area:has(.npo-newsletter) .footer-widget-area-inner,
+.site-footer .footer-widget-area:has(.npo-newsletter) .widget {
+	margin-top: 0;
+	padding-top: 0;
 }
 
 .site-footer .footer-widget-area:has(.npo-newsletter) .widget_block:empty,
