@@ -9,6 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'NAPURELON_KONTO_ENDPUNKT', 'meine-rezepte' );
+define( 'NAPURELON_KONTO_ENDPUNKT_TR', 'tariflerim' );
 define( 'NAPURELON_KONTO_MINDESTZEIT', 3 );
 
 /**
@@ -168,6 +169,40 @@ function napurelon_konto_query_vars( $variablen ) {
 	return $variablen;
 }
 add_filter( 'woocommerce_get_query_vars', 'napurelon_konto_query_vars' );
+
+/**
+ * Registriert den türkischen Endpunkt-Slug „tariflerim“ für dieselbe
+ * Query-Variable wie „meine-rezepte“.
+ */
+function napurelon_konto_endpunkt_tr_anmelden() {
+	add_rewrite_endpoint( NAPURELON_KONTO_ENDPUNKT_TR, EP_PAGES, NAPURELON_KONTO_ENDPUNKT );
+}
+add_action( 'init', 'napurelon_konto_endpunkt_tr_anmelden' );
+
+/**
+ * Nutzt auf der türkischen Kontoseite /tariflerim/ statt /meine-rezepte/.
+ *
+ * @param string $url      Erzeugte URL.
+ * @param string $endpunkt Endpunkt-Schlüssel.
+ * @return string
+ */
+function napurelon_konto_endpunkt_url_sprache( $url, $endpunkt ) {
+	if ( NAPURELON_KONTO_ENDPUNKT !== $endpunkt ) {
+		return $url;
+	}
+
+	if ( ! function_exists( 'pll_current_language' ) || 'tr' !== pll_current_language( 'slug' ) ) {
+		return $url;
+	}
+
+	return (string) preg_replace(
+		'#/' . preg_quote( NAPURELON_KONTO_ENDPUNKT, '#' ) . '(?=/|$|\?)#',
+		'/' . NAPURELON_KONTO_ENDPUNKT_TR,
+		$url,
+		1
+	);
+}
+add_filter( 'woocommerce_get_endpoint_url', 'napurelon_konto_endpunkt_url_sprache', 10, 2 );
 
 /**
  * Menü des Kundenkontos: „Meine Rezepte“ vor den Kontodetails,
