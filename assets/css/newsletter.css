@@ -3,6 +3,12 @@
 	scroll-margin-top: 120px;
 }
 
+.npo-newsletter .npo-newsletter__titel {
+	margin: 0 0 0.75rem;
+	padding: 0;
+	line-height: 1.3;
+}
+
 .npo-newsletter__form {
 	position: relative;
 	margin: 0;
@@ -129,7 +135,10 @@
 	overflow: hidden;
 }
 
-/* Dunkler Footer: helle Schrift für Zustimmung und Fehlerhinweise. */
+/* Dunkler Footer: helle Schrift für Titel, Zustimmung und Fehlerhinweise. */
+footer .npo-newsletter .npo-newsletter__titel,
+.site-footer .npo-newsletter .npo-newsletter__titel,
+.elementor-location-footer .npo-newsletter .npo-newsletter__titel,
 footer .npo-newsletter__zustimmung,
 .site-footer .npo-newsletter__zustimmung,
 .elementor-location-footer .npo-newsletter__zustimmung,
