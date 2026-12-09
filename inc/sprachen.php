@@ -292,6 +292,7 @@ function napurelon_sprache_texte() {
 			'Weiter',
 			'Zurück',
 			'Bitte wähle aus, warum du dein Konto löschen möchtest.',
+			'Newsletter',
 			'Deine E-Mail-Adresse',
 			'Abonnieren',
 			'Abmelden ist jederzeit möglich.',

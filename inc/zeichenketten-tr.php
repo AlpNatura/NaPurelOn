@@ -205,6 +205,7 @@ function napurelon_tr_vorgaben() {
 		'Weiter' => 'Devam',
 		'Zurück' => 'Geri',
 		'Bitte wähle aus, warum du dein Konto löschen möchtest.' => 'Lütfen hesabınızı neden silmek istediğinizi seçin.',
+		'Newsletter' => 'Bülten',
 		'Deine E-Mail-Adresse' => 'E-posta adresiniz',
 		'Abmelden ist jederzeit möglich.' => 'Aboneliğinizi istediğiniz zaman iptal edebilirsiniz.',
 		'Die Anmeldung hat nicht geklappt. Bitte versuche es später erneut.' => 'Abonelik gerçekleşmedi. Lütfen daha sonra tekrar deneyin.',
