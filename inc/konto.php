@@ -171,33 +171,61 @@ function napurelon_konto_query_vars( $variablen ) {
 add_filter( 'woocommerce_get_query_vars', 'napurelon_konto_query_vars' );
 
 /**
- * Registriert den türkischen Endpunkt-Slug „tariflerim“ für dieselbe
- * Query-Variable wie „meine-rezepte“.
+ * Türkische Endpunkt-Slugs für die Kontoseite (Schlüssel => TR-Slug).
+ *
+ * @return array<string,string>
+ */
+function napurelon_konto_endpunkte_tr() {
+	return array(
+		NAPURELON_KONTO_ENDPUNKT => NAPURELON_KONTO_ENDPUNKT_TR,
+		'edit-account'           => 'hesap-detaylari',
+		'lost-password'          => 'sifremi-unuttum',
+		'customer-logout'        => 'cikis',
+	);
+}
+
+/**
+ * Registriert die türkischen Endpunkt-Slugs auf den bestehenden
+ * WooCommerce-Query-Variablen.
  */
 function napurelon_konto_endpunkt_tr_anmelden() {
-	add_rewrite_endpoint( NAPURELON_KONTO_ENDPUNKT_TR, EP_PAGES, NAPURELON_KONTO_ENDPUNKT );
+	foreach ( napurelon_konto_endpunkte_tr() as $schluessel => $tr_slug ) {
+		add_rewrite_endpoint( $tr_slug, EP_PAGES, $schluessel );
+	}
 }
 add_action( 'init', 'napurelon_konto_endpunkt_tr_anmelden' );
 
 /**
- * Nutzt auf der türkischen Kontoseite /tariflerim/ statt /meine-rezepte/.
+ * Nutzt auf der türkischen Kontoseite die türkischen Endpunkt-Slugs
+ * (z. B. /tariflerim/, /hesap-detaylari/).
  *
  * @param string $url      Erzeugte URL.
- * @param string $endpunkt Endpunkt-Schlüssel.
+ * @param string $endpunkt Endpunkt-Slug.
  * @return string
  */
 function napurelon_konto_endpunkt_url_sprache( $url, $endpunkt ) {
-	if ( NAPURELON_KONTO_ENDPUNKT !== $endpunkt ) {
-		return $url;
-	}
-
 	if ( ! function_exists( 'pll_current_language' ) || 'tr' !== pll_current_language( 'slug' ) ) {
 		return $url;
 	}
 
+	$query_vars = ( function_exists( 'WC' ) && WC()->query ) ? WC()->query->get_query_vars() : array();
+	$tr_slug    = '';
+
+	foreach ( napurelon_konto_endpunkte_tr() as $schluessel => $ziel_slug ) {
+		$wc_slug = ! empty( $query_vars[ $schluessel ] ) ? (string) $query_vars[ $schluessel ] : $schluessel;
+		if ( $endpunkt === $schluessel || $endpunkt === $wc_slug ) {
+			$tr_slug = $ziel_slug;
+			break;
+		}
+	}
+
+	if ( '' === $tr_slug ) {
+		return $url;
+	}
+
 	return (string) preg_replace(
-		'#/' . preg_quote( NAPURELON_KONTO_ENDPUNKT, '#' ) . '(?=/|$|\?)#',
-		'/' . NAPURELON_KONTO_ENDPUNKT_TR,
+		'#/' . preg_quote( $endpunkt, '#' ) . '(?=/|$|\?)#',
+		'/' . $tr_slug,
 		$url,
 		1
 	);
