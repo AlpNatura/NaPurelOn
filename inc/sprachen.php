@@ -292,6 +292,10 @@ function napurelon_sprache_texte() {
 			'Weiter',
 			'Zurück',
 			'Bitte wähle aus, warum du dein Konto löschen möchtest.',
+			'Dein Konto wurde gelöscht',
+			'Hallo %s,',
+			'dein Konto bei %s wurde auf deinen Wunsch gelöscht.',
+			'Falls du das nicht warst, antworte bitte auf diese E-Mail.',
 			'Newsletter',
 			'Deine E-Mail-Adresse',
 			'Abonnieren',
@@ -306,6 +310,11 @@ function napurelon_sprache_texte() {
 
 	if ( function_exists( 'napurelon_newsletter_meldungen' ) ) {
 		$texte = array_merge( $texte, array_values( napurelon_newsletter_meldungen() ) );
+	}
+
+	$wc_datenschutz = get_option( 'woocommerce_registration_privacy_policy_text', '' );
+	if ( is_string( $wc_datenschutz ) && '' !== trim( $wc_datenschutz ) ) {
+		$texte[] = $wc_datenschutz;
 	}
 
 	foreach ( napurelon_get_rezept_fields() as $key => $field ) {
