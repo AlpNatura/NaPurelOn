@@ -249,10 +249,19 @@ function napurelon_loeschen_verarbeiten() {
 	napurelon_loeschen_umfrage_speichern( $grund, $grund_text );
 
 	$seitenname = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$seitenname = trim( str_replace( array( "\r", "\n" ), ' ', $seitenname ) );
+	$anrede     = trim( str_replace( array( "\r", "\n" ), ' ', $name ) );
+
+	$benutzer_betreff = sprintf( '[%s] %s', $seitenname, napurelon_text( 'Dein Konto wurde gelöscht' ) );
+	$benutzer_inhalt  = sprintf( napurelon_text( 'Hallo %s,' ), $anrede ) . "\n\n"
+		. sprintf( napurelon_text( 'dein Konto bei %s wurde auf deinen Wunsch gelöscht.' ), $seitenname ) . "\n\n"
+		. napurelon_text( 'Falls du das nicht warst, antworte bitte auf diese E-Mail.' ) . "\n";
+
 	wp_mail(
 		$email,
-		'[' . $seitenname . '] Dein Konto wurde gelöscht',
-		"Hallo " . $name . ",\n\ndein Konto bei " . $seitenname . " wurde auf deinen Wunsch gelöscht.\n\nFalls du das nicht warst, antworte bitte auf diese E-Mail."
+		$benutzer_betreff,
+		$benutzer_inhalt,
+		array( 'Content-Type: text/plain; charset=UTF-8' )
 	);
 	wp_mail(
 		get_option( 'admin_email' ),

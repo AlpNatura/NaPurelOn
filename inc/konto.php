@@ -12,6 +12,43 @@ define( 'NAPURELON_KONTO_ENDPUNKT', 'meine-rezepte' );
 define( 'NAPURELON_KONTO_MINDESTZEIT', 3 );
 
 /**
+ * Liefert WooCommerce auf der Website die übersetzte Seite „Mein Konto“,
+ * damit Konto-Reiter, Abmeldelinks und Weiterleitungen in der aktuellen
+ * Sprache bleiben.
+ *
+ * @param int $seite_id Gespeicherte Seiten-ID.
+ * @return int
+ */
+function napurelon_konto_seite_id_sprache( $seite_id ) {
+	$seite_id = (int) $seite_id;
+	if ( $seite_id <= 0 || ( is_admin() && ! wp_doing_ajax() ) || ! function_exists( 'pll_get_post' ) ) {
+		return $seite_id;
+	}
+
+	$uebersetzt = (int) pll_get_post( $seite_id );
+
+	return $uebersetzt > 0 ? $uebersetzt : $seite_id;
+}
+add_filter( 'woocommerce_get_myaccount_page_id', 'napurelon_konto_seite_id_sprache' );
+
+/**
+ * Übersetzt den gespeicherten WooCommerce-Datenschutzhinweis bei der
+ * Registrierung über Polylang.
+ *
+ * @param string $text Gespeicherter oder Standardtext.
+ * @param string $typ  Bereich (registration oder checkout).
+ * @return string
+ */
+function napurelon_konto_datenschutz_hinweis_sprache( $text, $typ ) {
+	if ( 'registration' !== $typ || '' === $text ) {
+		return $text;
+	}
+
+	return napurelon_text( $text );
+}
+add_filter( 'woocommerce_get_privacy_policy_text', 'napurelon_konto_datenschutz_hinweis_sprache', 10, 2 );
+
+/**
  * URL der Seite „Mein Konto“ in der aktuellen Sprache.
  *
  * @return string Leer, wenn WooCommerce fehlt oder keine Seite gesetzt ist.
